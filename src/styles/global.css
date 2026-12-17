@@ -129,7 +129,7 @@ b, strong { font-weight: 650; }
   .lines li a { grid-template-columns: 1fr; } .foot-cols { grid-template-columns: 1fr; }
   .page-home .top nav { margin-left: auto; } .page-home .top-name { display: none; }
   .hero { height: auto; max-height: none; display: grid; } .hero-text { position: relative; left: 0; top: 0; padding: 0 var(--pad); margin-top: -2.5rem; } .hero h1 { font-size: clamp(4.5rem, 25vw, 9rem); }
-  .hero-map { position: relative; inset: auto; height: 100vw; } .hero-controls { position: relative; left: 0; bottom: 0; padding: 0.5rem var(--pad) 8.5rem; order: 3; } .curve { height: 7.5rem; }
+  .hero-map { position: relative; inset: auto; height: min(100vw, 58svh); min-height: 20rem; } .hero-controls { position: relative; left: 0; bottom: 0; padding: 0.5rem var(--pad) 8.5rem; order: 3; } .curve { height: 7.5rem; }
   .curve-note { left: var(--pad); right: auto; bottom: auto; top: -0.6rem; }  .curve-note span { background: transparent; color: #fff; padding: 0; }
   .field { --k: 1; }
   .photo img { height: 70vw; object-position: 12% 60%; }

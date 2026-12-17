@@ -26,7 +26,7 @@ Notes for `publications.json`:
 
 ## Run it
 
-Needs Node 22.12 or newer.
+Needs Node 22.23.4 or newer.
 
 ```
 npm install
