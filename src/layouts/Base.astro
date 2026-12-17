@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/commissioner/flar.css';
+import '@fontsource/libre-caslon-text/latin-400-italic.css';
+import '../styles/global.css';
+import site from '../data/site.json';
+interface Props { title: string; description: string; page?: 'home' | 'research' | 'publications' | 'cv'; noindex?: boolean; schema?: object }
+const { title, description, page, noindex, schema } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const og = new URL(base + 'og.jpg', Astro.site);
+const nav = [
+  { id: 'research', label: 'Research', href: base + 'research/' },
+  { id: 'publications', label: 'Publications', href: base + 'publications/' },
+  { id: 'cv', label: 'CV', href: base + 'cv/' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content={page === 'home' ? '#4f3bbd' : '#ffffff'} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
+    <link rel="sitemap" href={base + 'sitemap-index.xml'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content="The rivers of Europe with an invasion spreading through them, and the name Ismael Soto" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@ismasoto" />
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />}
+  </head>
+  <body class={`page-${page ?? 'other'}`}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="top-name" href={base} aria-current={page === 'home' ? 'page' : undefined}>Ismael Soto</a>
+      <nav aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={page === n.id ? 'page' : undefined}>{n.label}</a>)}
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer id="contact" class="foot">
+      <div class="wrap">
+        <h2>Write to me</h2>
+        <p class="foot-lead">About a collaboration, a talk, a student project or a question from the press.</p>
+        <a class="foot-mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="foot-cols">
+          {site.addresses.map((a) => (
+            <address><a href={a.url}>{a.name}</a><br />{a.lines.map((l) => <>{l}<br /></>)}</address>
+          ))}
+          <ul>{site.profiles.map((p) => <li><a href={p.url} rel="me">{p.label}</a></li>)}</ul>
+        </div>
+        <p class="foot-note">River data: Natural Earth. Citation counts: {site.citationsSource}. The source of this site is <a href="https://github.com/IsmaSA/tt">on GitHub</a>.</p>
+      </div>
+    </footer>
+  </body>
+</html>

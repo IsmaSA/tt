@@ -1,0 +1,28 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="hero" data-hero data-src={base + 'data/rivers.json'} aria-label="Introduction">
+  <canvas class="hero-map" role="img" aria-label="Map of Europe drawn only by its rivers. A simulated invasion spreads through the network from a starting point you can choose."></canvas>
+  <div class="hero-text">
+    <h1>Ismael<br />Soto</h1>
+    <p>I study how species spread beyond their native range, what changes when they arrive, and what it costs.</p>
+  </div>
+  <div class="hero-controls" hidden>
+    <p class="hint" id="hint">Choose any river on the map to introduce a species there.</p>
+    <div class="row">
+      <label>Start at <select data-place aria-describedby="hint"></select></label>
+      <label class="switch"><input type="checkbox" data-canals checked /> <span>Canals open</span></label>
+    </div>
+    <div class="row">
+      <button type="button" data-play>Pause</button>
+      <button type="button" data-again>Start again</button>
+    </div>
+  </div>
+  <div class="curve" aria-hidden="true">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path data-curve d="M0 100V97C330 96 420 8 1000 4V100Z" /></svg>
+    <div class="curve-note"><span data-phase></span></div>
+    <div class="curve-axis"><span>20 years</span><span>40</span><span>60</span><span>80</span></div>
+  </div>
+  <p class="sr" aria-live="polite" data-live></p>
+</section>
+<script>import '../scripts/hero.ts';</script>

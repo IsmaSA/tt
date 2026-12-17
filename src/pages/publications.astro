@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import all from '../data/publications.json';
+import themes from '../data/themes.json';
+import research from '../data/research.json';
+import site from '../data/site.json';
+import { authorsHtml, source, titleHtml } from '../scripts/format';
+const pubs = all.map((p, i) => ({ ...p, i }));
+const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
+const strip = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/ı/g, 'i').toLowerCase();
+const schema = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: pubs.map((p, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'ScholarlyArticle', headline: p.title, datePublished: String(p.year), isPartOf: { '@type': 'Periodical', name: p.journal }, sameAs: `https://doi.org/${p.doi}` } })) };
+---
+<Base page="publications" title="Publications, Ismael Soto" description={`Searchable list of ${pubs.length} peer-reviewed papers by Ismael Soto on biological invasions, with themes, citations and DOI links.`} schema={schema}>
+  <header class="wrap page-head">
+    <h1>Publications</h1>
+    <p class="lead">{pubs.length} peer-reviewed papers in {new Set(pubs.map((p) => p.journal)).size} journals. {pubs.filter((p) => p.openAccess).length} are free to read.</p>
+  </header>
+  <section class="wrap field" aria-label="Papers by year" data-field>
+    {years.slice().reverse().map((y) => (
+      <div class="field-row"><span>{y}</span><div aria-hidden="true">
+        {pubs.filter((p) => p.year === y).sort((a, b) => b.citations - a.citations).map((p) => <a tabindex="-1" href={`#p${p.i}`} data-i={p.i} data-title={p.title} data-c={p.citations} class={p.position === 1 ? 'first' : ''} style={`--d:${(9 + Math.sqrt(p.citations) * 3.4).toFixed(1)}px`}></a>)}
+      </div></div>
+    ))}
+    <p class="field-note" data-note>Each circle is a paper, sized by citations ({site.citationsSource}). Dark circles are first-author papers.</p>
+  </section>
+  <section class="wrap" aria-label="Paper list">
+    <form class="filters" role="search" onsubmit="return false">
+      <label class="search">Search <input type="search" name="q" placeholder="Title, author, journal or year" autocomplete="off" /></label>
+      <label>Sort by <select name="sort"><option value="year">Newest</option><option value="cited">Most cited</option></select></label>
+      <label class="check"><input type="checkbox" name="first" /> First author only</label>
+      <fieldset><legend class="sr">Theme</legend>
+        <label class="chip"><input type="radio" name="theme" value="" checked /><span>All themes</span></label>
+        {Object.entries(themes).map(([k, v]) => <label class="chip"><input type="radio" name="theme" value={k} /><span>{v}</span></label>)}
+      </fieldset>
+    </form>
+    <p class="count" aria-live="polite" data-count>{pubs.length} papers</p>
+    <ol class="pubs" data-list>
+      {pubs.map((p) => (
+        <li id={`p${p.i}`} data-i={p.i} data-year={p.year} data-c={p.citations} data-first={p.position === 1 ? 1 : 0} data-t={p.themes.join(' ')} data-q={strip(`${p.title} ${p.authors} soto ${p.journal} ${p.year} ${p.doi}`)}>
+          <span class="pub-year">{p.year}</span>
+          <div>
+            <a class="pub-title" href={`https://doi.org/${p.doi}`} set:html={titleHtml(p.title)} />
+            <p set:html={authorsHtml(p)} />
+            <p class="pub-src">{source(p)}</p>
+          </div>
+          <p class="pub-side">{p.citations > 0 && <span>{p.citations} citation{p.citations === 1 ? '' : 's'}</span>}{p.openAccess && <span>Free to read</span>}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="empty" data-empty hidden>No paper matches. Try a shorter search or <button type="button" data-clear>clear the filters</button>.</p>
+  </section>
+  <section class="wrap split">
+    <h2>Preprints</h2>
+    <div class="selected-list">{research.preprints.map((p) => <a class="paper-line" href={`https://doi.org/${p.doi}`}><span class="paper-title">{p.title}</span><span class="paper-meta"><span set:html={p.authors.replace('Soto I', '<b>Soto I</b>')} />. {p.where}</span></a>)}</div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters')!, list = document.querySelector<HTMLElement>('[data-list]')!;
+  const items = [...list.querySelectorAll<HTMLElement>('li')], count = document.querySelector<HTMLElement>('[data-count]')!, empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const dots = new Map([...document.querySelectorAll<HTMLElement>('[data-field] a')].map((d) => [d.dataset.i, d]));
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/ı/g, 'i').toLowerCase();
+  const el = form.elements as any;
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) el.q.value = params.get('q');
+  if (params.get('theme')) { const r = form.querySelector<HTMLInputElement>(`input[name=theme][value="${CSS.escape(params.get('theme')!)}"]`); if (r) r.checked = true; }
+  let sorted = 'year';
+  function apply(push = true) {
+    const q = norm(el.q.value.trim()).split(/\s+/).filter(Boolean), th = el.theme.value, first = el.first.checked, sort = el.sort.value; let n = 0;
+    if (sort !== sorted) { sorted = sort; items.sort((a, b) => sort === 'cited' ? +b.dataset.c! - +a.dataset.c! : +a.dataset.i! - +b.dataset.i!); list.append(...items); }
+    for (const li of items) {
+      const ok = q.every((w) => li.dataset.q!.includes(w)) && (!th || li.dataset.t!.split(' ').includes(th)) && (!first || li.dataset.first === '1');
+      li.hidden = !ok; dots.get(li.dataset.i)?.classList.toggle('off', !ok); if (ok) n++;
+    }
+    count.textContent = `${n} paper${n === 1 ? '' : 's'}`; empty.hidden = n > 0;
+    if (push) { const p = new URLSearchParams(); if (el.q.value.trim()) p.set('q', el.q.value.trim()); if (th) p.set('theme', th); history.replaceState(null, '', location.pathname + (p.size ? `?${p}` : '') + location.hash); }
+  }
+  form.addEventListener('input', () => apply());
+  document.querySelector('[data-clear]')!.addEventListener('click', () => { form.reset(); apply(); el.q.focus(); });
+  const note = document.querySelector<HTMLElement>('[data-note]')!, idle = note.textContent!;
+  const field = document.querySelector<HTMLElement>('[data-field]')!;
+  field.addEventListener('pointerover', (e) => { const a = (e.target as Element).closest<HTMLElement>('a'); note.textContent = a ? `${a.dataset.title}${+a.dataset.c! ? ` (${a.dataset.c} citations)` : ''}` : idle; });
+  field.addEventListener('pointerleave', () => (note.textContent = idle));
+  field.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLElement>('a'); if (a?.classList.contains('off')) { form.reset(); apply(); } });
+  apply(false);
+</script>

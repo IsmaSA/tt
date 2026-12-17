@@ -1,0 +1,44 @@
+---
+// Azimuthal map centred on Vodňany with distances compressed outwards, in the spirit of
+// Torsten Hägerstrand's logarithmic maps of diffusion: Europe gets room, the world still fits.
+import { geoPath, geoProjection } from 'd3-geo';
+import land from '../data/land.json';
+import countries from '../data/countries.json';
+const R = 400, POW = 0.56;
+const raw = (l: number, p: number): [number, number] => {
+  const c = Math.acos(Math.max(-1, Math.min(1, Math.cos(p) * Math.cos(l)))), s = Math.sin(c);
+  const r = Math.pow(c / Math.PI, POW), k = s < 1e-9 ? 0 : r / s;
+  return [k * Math.cos(p) * Math.sin(l), k * Math.sin(p)];
+};
+const proj = geoProjection(raw as any).rotate([-14.17, -49.15]).translate([R, R]).scale(R).clipAngle(168).precision(0.3);
+const path = geoPath(proj).digits(1);
+const rings = [1000, 3000, 8000].map((km) => ({ km, r: R * Math.pow(km / 20015, POW) }));
+// Small relaxation so that neighbouring countries do not hide each other
+const pts = [...countries].sort((a, b) => b.papers - a.papers).map((c) => { const [x, y] = proj([c.lon, c.lat])!; return { ...c, x, y, x0: x, y0: y, r: Math.sqrt(c.papers) * 3.3 + 1 }; });
+for (let k = 0; k < 160; k++) {
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j], dx = b.x - a.x || 0.01, dy = b.y - a.y || 0.01, d = Math.hypot(dx, dy), o = a.r + b.r + 1.5 - d;
+    if (o > 0) { const w = b.r / (a.r + b.r); a.x -= (dx / d) * o * (w * 0.5); a.y -= (dy / d) * o * (w * 0.5); b.x += (dx / d) * o * ((1 - w) * 0.5); b.y += (dy / d) * o * ((1 - w) * 0.5); }
+  }
+  for (const p of pts) { p.x += (p.x0 - p.x) * 0.02; p.y += (p.y0 - p.y) * 0.02; }
+}
+const f = (n: number) => n.toFixed(1);
+---
+<figure class="collab-map">
+  <svg viewBox={`10 25 ${2 * R - 10} 690`} role="img" aria-label={`Map of co-authors' countries centred on Czechia. Most shared papers: ${pts.slice(0, 6).map((p) => `${p.name} ${p.papers}`).join(', ')}.`}>
+    <path class="land" d={path(land as any)!} />
+    {rings.map((g) => <><circle class="ring" cx={R} cy={R} r={f(g.r)} /><text class="ring-t" x={R} y={f(R + g.r + 4)}>{g.km.toLocaleString('en')} km</text></>)}
+    {pts.map((p) => <circle class="c" cx={f(p.x)} cy={f(p.y)} r={f(p.r)} data-name={p.name} data-n={p.papers} />)}
+    {pts.filter((p) => p.r > 18.5).map((p) => <text class="code" x={f(p.x)} y={f(p.y + 4.5)}>{p.code}</text>)}
+  </svg>
+  <figcaption data-readout aria-live="off">Circle area shows how many papers I share with authors based there. Distance from Vodňany is compressed, so Europe has room.</figcaption>
+</figure>
+<script>
+  const fig = document.querySelector<HTMLElement>('.collab-map')!, out = fig.querySelector<HTMLElement>('[data-readout]')!, idle = out.textContent!;
+  const clear = () => { fig.querySelectorAll('.on').forEach((x) => x.classList.remove('on')); out.textContent = idle; };
+  const show = (e: Event) => {
+    const c = (e.target as Element).closest('.c'); clear(); if (!c) return; c.classList.add('on');
+    const n = Number(c.getAttribute('data-n')); out.textContent = `${c.getAttribute('data-name')}: ${n} shared paper${n === 1 ? '' : 's'}`;
+  };
+  fig.addEventListener('pointerover', show); fig.addEventListener('click', show); fig.addEventListener('pointerleave', clear);
+</script>

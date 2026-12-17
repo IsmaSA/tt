@@ -1,0 +1,8 @@
+---
+interface Item { when: string; what: string; where: string; note?: string; url?: string; linkText?: string }
+const { items } = Astro.props as { items: Item[] };
+---
+<div>{items.map((i) => (
+  <div class="cv-row"><span class="cv-when">{i.when}</span><div>
+    <p class="cv-what">{i.what}</p>{i.where && <p>{i.where}</p>}{i.note && <p>{i.note}</p>}{i.url && <p><a href={i.url}>{i.linkText}</a></p>}
+  </div></div>))}</div>

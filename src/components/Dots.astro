@@ -1,0 +1,12 @@
+---
+// A field of dots, one per unit. `accent` dots from the start are drawn in the accent colour.
+interface Props { n: number; cols: number; accent?: number; r?: number; gap?: number; label: string }
+const { n, cols, accent = 0, r = 3, gap = 9, label } = Astro.props;
+const dot = (i: number) => { const x = (i % cols) * gap + r, y = Math.floor(i / cols) * gap + r; return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; };
+const ids = Array.from({ length: n }, (_, i) => i);
+const w = (Math.min(n, cols) - 1) * gap + 2 * r, h = (Math.ceil(n / cols) - 1) * gap + 2 * r;
+---
+<svg class="dots" viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label={label}>
+  <path class="dots-a" d={ids.slice(0, accent).map(dot).join('')} />
+  <path class="dots-b" d={ids.slice(accent).map(dot).join('')} />
+</svg>

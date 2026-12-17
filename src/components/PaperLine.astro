@@ -1,0 +1,10 @@
+---
+import pubs from '../data/publications.json';
+import { authorsHtml, source, titleHtml } from '../scripts/format';
+const { doi } = Astro.props;
+const p = pubs.find((x) => x.doi === doi)!;
+---
+<a class="paper-line" href={`https://doi.org/${p.doi}`}>
+  <span class="paper-title" set:html={titleHtml(p.title)} />
+  <span class="paper-meta"><span set:html={authorsHtml(p)} />. {source(p)}</span>
+</a>

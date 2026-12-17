@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperLine from '../components/PaperLine.astro';
+import research from '../data/research.json';
+import themes from '../data/themes.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base page="research" title="Research, Ismael Soto" description="Research by Ismael Soto on the spread, distribution, pathways, economic costs and river connectivity of biological invasions, with current projects, data and code.">
+  <header class="wrap page-head">
+    <h1>Research</h1>
+    <p class="lead">I quantify and forecast biological invasions. The questions change from rivers to cities and from species to budgets, but the approach is the same: long data, spatial models, and clear statements of what is uncertain.</p>
+    <nav class="jump" aria-label="On this page">{research.areas.map((a) => <a href={`#${a.id}`}>{a.title}</a>)}<a href="#projects">Current projects</a><a href="#code">Data and code</a></nav>
+  </header>
+  <div class="wrap areas">
+    {research.areas.map((a) => (
+      <section id={a.id} class="area">
+        <div class="area-text">
+          <h2>{a.title}</h2>
+          <p>{a.text}</p>
+          <p class="area-methods">Works with {a.methods.map((m, i) => <>{i ? (i === a.methods.length - 1 ? ' and ' : ', ') : ''}{m.replace(/^(Hotspot|Shipping|Trait|Flows|Spatial|Climate|Trade|Local|Exposure|Risk|Barrier|Spread|River|Meta|Cost|Interpolation|Impact|Canals|Species)/, (s) => s.toLowerCase())}</>)}.</p>
+        </div>
+        <div class="area-papers">
+          {a.papers.map((d) => <PaperLine doi={d} />)}
+          {a.theme && <a class="more" href={`${base}publications/?theme=${a.theme}`}>All papers on {themes[a.theme as keyof typeof themes].toLowerCase()}</a>}
+        </div>
+      </section>
+    ))}
+  </div>
+  <section id="projects" class="wrap split">
+    <h2>Current projects</h2>
+    <div>
+      <dl class="projects">{research.projects.map((p) => <div><dt>{p.title}<span>{p.status}</span></dt><dd>{p.text}</dd></div>)}</dl>
+      <h3>Recently published</h3>
+      <dl class="projects">{research.completed.map((p) => <div><dt><a href={`https://doi.org/${p.doi}`}>{p.title}</a></dt><dd>{p.text} {p.where}.</dd></div>)}</dl>
+    </div>
+  </section>
+  <section id="code" class="wrap split">
+    <h2>Data and code</h2>
+    <div>
+      <ul class="code-list">{research.code.map((c) => <li><a href={c.url}>{c.name}</a><span>{c.text}</span></li>)}</ul>
+      <a class="more" href="https://github.com/IsmaSA">Everything on GitHub</a>
+    </div>
+  </section>
+</Base>

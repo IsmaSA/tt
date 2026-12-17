@@ -1,0 +1,107 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Dots from '../components/Dots.astro';
+import PaperLine from '../components/PaperLine.astro';
+import Collaboration from '../components/Collaboration.astro';
+import site from '../data/site.json';
+import research from '../data/research.json';
+import people from '../data/collaborators.json';
+import countries from '../data/countries.json';
+import pubs from '../data/publications.json';
+import photo from '../assets/eei-2025.jpg';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const several = Math.floor(countries.filter((c) => c.papers > 1).length / 10) * 10;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, alternateName: site.fullName, email: `mailto:${site.email}`,
+  url: new URL(base, Astro.site).href, jobTitle: 'Postdoctoral Researcher', identifier: `https://orcid.org/${site.orcid}`,
+  affiliation: site.addresses.map((a) => ({ '@type': 'Organization', name: a.name, url: a.url })),
+  alumniOf: ['University of South Bohemia', 'Universidad Autónoma de Madrid'].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  knowsAbout: ['Biological invasions', 'Invasion ecology', 'Biogeography', 'Spatial ecology', 'Biodiversity change', 'Species distribution models', 'Quantitative ecology'],
+  sameAs: site.profiles.map((p) => p.url),
+};
+---
+<Base page="home" title="Ismael Soto, invasion ecologist" description="Ismael Soto studies biological invasions: how non-native species spread, what they change and what they cost. Postdoctoral researcher at Doñana Biological Station (EBD-CSIC) and the University of South Bohemia." schema={schema}>
+  <Hero />
+
+  <section class="wrap about">
+    <p class="lead">I am a postdoctoral researcher in invasion ecology at Doñana Biological Station in Seville and the University of South Bohemia in Vodňany. I combine monitoring series, global occurrence databases and statistical models to follow non-native species across rivers, countries and decades.</p>
+    <div class="about-side">
+      <p>The map above is a simplified model running on real rivers, not a forecast. It shows why canals matter. Close them and Europe falls apart into separate basins, so the same introduction spreads more slowly and reaches less.</p>
+      <p>My own interest began in Mérida, on the Guadiana, a river taken over by water hyacinth. Its violet flower, with one yellow spot, gives this site its colours.</p>
+    </div>
+  </section>
+
+  <section class="wrap findings" aria-labelledby="f">
+    <h2 id="f">What the evidence shows</h2>
+    <div class="finding finding-wide">
+      <div class="reveal only-wide"><Dots n={1273} cols={91} r={3.4} gap={11.6} label="1,273 dots, one for each established non-native species in the Iberian Peninsula" /></div>
+      <div class="reveal only-narrow"><Dots n={1273} cols={38} r={3.1} gap={9.4} label="1,273 dots, one for each established non-native species in the Iberian Peninsula" /></div>
+      <p><strong>1,273 non-native species are established in the Iberian Peninsula.</strong> Each dot is one of them. Most are plants and insects, concentrated on the coasts and around cities. <a href="https://doi.org/10.1111/ddi.70071">Diversity and Distributions, 2025</a></p>
+    </div>
+    <div class="finding-pair">
+      <div class="finding">
+        <div class="slope">
+          <div><Dots n={2} cols={10} r={6} gap={17} label="2 dots" /><span>1972</span></div>
+          <div class="reveal"><Dots n={29} cols={10} r={6} gap={17} label="29 dots" /><span>2012</span></div>
+        </div>
+        <p><strong>Ponto-Caspian invertebrates in European rivers rose from 2 species to 29 in forty years.</strong> The gap between one arrival and the next kept shrinking. <a href="https://doi.org/10.1007/s10530-023-03060-0">Biological Invasions, 2023</a></p>
+      </div>
+      <div class="finding">
+        <div class="reveal"><Dots n={618} cols={42} accent={100} r={3.4} gap={10.6} label="618 dots, the first 100 highlighted" /></div>
+        <p><strong>For every 100 dollars of recorded costs, the estimate is 618.</strong> Filling the gaps for 162 invasive species raised their global cost by 518%. <a href="https://doi.org/10.1038/s41559-025-02697-5">Nature Ecology &amp; Evolution, 2025</a></p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="photo">
+    <Picture src={photo} formats={['avif', 'webp']} widths={[640, 1100, 1600]} sizes="100vw" alt="Ismael Soto at the lectern of a large auditorium, beside a screen showing world maps of the economic costs of invasions" />
+    <figcaption>Presenting the global cost estimates at the EEI 2025 congress in Murcia.</figcaption>
+  </figure>
+
+  <section class="wrap lines" aria-labelledby="r">
+    <h2 id="r">Research</h2>
+    <ul>
+      {research.areas.map((a) => <li><a href={`${base}research/#${a.id}`}><span class="lines-title">{a.title}</span><span class="lines-text">{a.short}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap selected" aria-labelledby="p">
+    <div>
+      <h2 id="p">Selected papers</h2>
+      <p class="metrics">{pubs.length} peer-reviewed papers since 2022, {pubs.filter((p) => p.position === 1).length} as first author. On Google Scholar in {site.scholarMetrics.date}: {site.scholarMetrics.citations} citations, h-index {site.scholarMetrics.hIndex}, i10-index {site.scholarMetrics.i10}.</p>
+      <a class="button" href={`${base}publications/`}>Search all publications</a>
+    </div>
+    <div class="selected-list">
+      <PaperLine doi="10.1038/s41559-025-02697-5" />
+      <PaperLine doi="10.1111/brv.13071" />
+      <PaperLine doi="10.1111/gcb.17521" />
+    </div>
+  </section>
+
+  <section class="collab" aria-labelledby="c">
+    <div class="wrap">
+      <div class="collab-text">
+        <h2 id="c">Collaborators</h2>
+        <p class="section-lead">I have published more than once with colleagues in over {several} countries and territories. These are the people I write with most.</p>
+        <ul class="people">
+          {people.map((p) => <li><a href={`https://orcid.org/${p.orcid}`}>{p.name}</a><span class="people-n">{p.papers} papers</span><span>{p.role}</span></li>)}
+        </ul>
+      </div>
+      <Collaboration />
+    </div>
+  </section>
+
+  <section class="wrap recent" aria-labelledby="n">
+    <h2 id="n">Recent</h2>
+    <ul>{site.recent.map((r) => <li><span>{r.date}</span><a href={r.url}>{r.text}</a></li>)}</ul>
+  </section>
+</Base>
+<script>
+  // One reveal for the dot figures: they fill in the first time they are seen.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.35 });
+    document.querySelectorAll('.reveal').forEach((el) => { el.classList.add('wait'); io.observe(el); });
+  }
+</script>

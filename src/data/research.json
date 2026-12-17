@@ -1,0 +1,46 @@
+{
+  "areas": [
+    { "id": "spread", "title": "Spread through space and time", "short": "How fast non-native species establish, spread and saturate, and where the hotspots move.",
+      "text": "I reconstruct invasions from occurrence records and long-term monitoring series to measure when a species arrived, how long it stayed in a lag phase, how fast it then expanded and whether it has reached saturation. The same data show how global hotspots shift and which realms send species to which.",
+      "methods": ["GBIF records", "α-hulls and concave hulls", "Hotspot analysis", "Flows between realms"], "papers": ["10.1016/j.ecoinf.2026.104076", "10.1016/j.scitotenv.2023.161818", "10.1111/ddi.13649"], "theme": "spread" },
+    { "id": "risk", "title": "Distribution models and climate risk", "short": "Where invaders could establish next, now and under future climates, with the uncertainty shown.",
+      "text": "I use species distribution models to map current and future invasion risk. Because invaders are rarely in equilibrium with their environment, I put particular care into spatially blocked cross-validation and into reporting where a prediction can and cannot be trusted.",
+      "methods": ["Species distribution models", "Spatial block cross-validation", "GLM and GAM", "Climate scenarios"], "papers": ["10.1038/s41559-025-02697-5", "10.1007/s10530-024-03356-9", "10.1007/s10750-024-05554-x"], "theme": "risk" },
+    { "id": "pathways", "title": "Pathways and vectors", "short": "How ships, canals and trade carry species, from the Ponto-Caspian to the North and Baltic seas.",
+      "text": "Most aquatic invasions follow infrastructure. I quantify introductions through shipping, canals and trade networks, with an emphasis on the corridors that connect the Ponto-Caspian region to the North and Baltic seas.",
+      "methods": ["Shipping", "Canals", "Trade networks", "Ponto-Caspian fauna"], "papers": ["10.1111/fwb.70281", "10.1007/s10530-023-03060-0", "10.1016/j.biocon.2026.112203"], "theme": "rivers" },
+    { "id": "costs", "title": "Economic costs", "short": "What invasions cost, who pays, and how much goes unrecorded.",
+      "text": "Reported costs cover a small part of the species and countries affected. Working with the InvaCost database, I synthesise costs across taxa and regions, estimate what is missing, and study the mismatch between ecological change and economic impact.",
+      "methods": ["InvaCost", "Cost synthesis", "Interpolation of missing costs", "Impact disharmony"], "papers": ["10.1038/s41559-025-02697-5", "10.1016/j.scitotenv.2023.169622", "10.1038/s41598-022-15079-9"], "theme": "costs" },
+    { "id": "cities", "title": "Cities and heritage sites", "short": "Which urban areas and World Heritage Sites are most exposed, and why.",
+      "text": "Cities and World Heritage Sites concentrate both introductions and things worth protecting. I assess their exposure through local species pools and the interaction between species traits and the environment.",
+      "methods": ["Local species pools", "Trait–environment interactions", "Exposure", "Risk scoring"], "papers": ["10.1111/ele.70074"], "theme": "" },
+    { "id": "connectivity", "title": "River connectivity and barriers", "short": "What happens to invasions when dams come down and rivers are reconnected.",
+      "text": "Removing a dam helps native species move, and can help non-native species too. I study how barrier removal and hydrological connectivity change spread in river networks, so that restoration can be planned with that trade-off in view.",
+      "methods": ["Barrier removal", "Spread velocity", "River networks", "Meta-analysis"], "papers": ["10.1111/gcb.70941", "10.1111/gcb.70093", "10.1111/fwb.70289"], "theme": "rivers" }
+  ],
+  "projects": [
+    { "title": "Temporal shift of global invasion hotspots", "text": "A synthesis of GBIF records for 30,000 species at about 0.08° resolution, mapping historical hotspots from 1950 to 2025 and identifying emerging regions.", "status": "Analysis" },
+    { "title": "Invasive threats to World Heritage Sites", "text": "Species present within 50 km of UNESCO sites, multi-species distribution models, and risk aggregated around each site.", "status": "Modelling" },
+    { "title": "A native range database for non-native species", "text": "Standardised native ranges for about 37,000 species, with a focus on spiders and molluscs, to improve pathway inference and the transferability of distribution models.", "status": "Data curation" },
+    { "title": "Ponto-Caspian pathways to the North and Baltic seas", "text": "Pathway mapping, literature-based genetics and tolerance experiments combined to forecast future waves of arrivals.", "status": "Design" }
+  ],
+  "completed": [
+    { "title": "Spread dynamics of species of EU concern in Iberia", "text": "Range expansion, lag phases and saturation for 39 invasive species.", "where": "Ecological Informatics, 2026", "doi": "10.1016/j.ecoinf.2026.104076" },
+    { "title": "River barrier removals and invasions", "text": "Whether reconnecting rivers speeds up freshwater invasions, and what to do about it.", "where": "Global Change Biology, 2025 and 2026", "doi": "10.1111/gcb.70941" }
+  ],
+  "code": [
+    { "name": "GFID", "text": "Global Fish Invasion Database", "url": "https://github.com/IsmaSA/GFID" },
+    { "name": "Iberia_NNS", "text": "Established non-native species of the Iberian Peninsula", "url": "https://github.com/IsmaSA/Iberia_NNS" },
+    { "name": "Spread.Iberia", "text": "Spread dynamics of invasive species in Iberia", "url": "https://github.com/IsmaSA/Spread.Iberia" },
+    { "name": "Global.Ponto-Caspian.review", "text": "Data on Ponto-Caspian species worldwide", "url": "https://github.com/IsmaSA/Global.Ponto-Caspian.review" },
+    { "name": "GetReferences", "text": "Extracts the in-text citations from a manuscript", "url": "https://github.com/IsmaSA/GetReferences" },
+    { "name": "manuscript-splitter", "text": "Prepares journal submission files from a Word document", "url": "https://github.com/IsmaSA/manuscript-splitter" },
+    { "name": "reference-formatter", "text": "Formats reference lists in a journal's style", "url": "https://github.com/IsmaSA/reference-formatter" }
+  ],
+  "preprints": [
+    { "title": "Regulation 1143/2014 has yet to curb the European Union’s invasive species crisis", "authors": "Haubrock PJ, Everts T, Sousa R, García-Berthou E, Soto I, Kourantidou M, Kouba A, Katsanevakis S, Britton JR", "where": "EcoEvoRxiv, 2026", "doi": "10.32942/x26d78" },
+    { "title": "Dark invasions as cryptic components of biological invasions", "authors": "Sun J, Everts T, Sousa R, Soto I, Hulme P, Britton JR, Haubrock PJ", "where": "EcoEvoRxiv, 2026", "doi": "10.32942/x27698" },
+    { "title": "Global economic costs of invasive plants", "authors": "Mugnai M, Balzani P, Soto I, Ahmed DA, Cuthbert RN, Tarkan AS … Courchamp F", "where": "SSRN, 2026", "doi": "10.2139/ssrn.7590542" }
+  ]
+}

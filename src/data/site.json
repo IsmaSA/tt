@@ -1,0 +1,24 @@
+{
+  "name": "Ismael Soto",
+  "fullName": "Ismael Soto Almena",
+  "email": "isma-sa@hotmail.com",
+  "orcid": "0000-0002-7288-6336",
+  "profiles": [
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=y3nT7tkAAAAJ" },
+    { "label": "ORCID", "url": "https://orcid.org/0000-0002-7288-6336" },
+    { "label": "GitHub", "url": "https://github.com/IsmaSA" },
+    { "label": "X", "url": "https://x.com/ismasoto" }
+  ],
+  "addresses": [
+    { "name": "Doñana Biological Station (EBD-CSIC)", "lines": ["C/ Américo Vespucio 26", "41092 Seville, Spain"], "url": "https://www.ebd.csic.es/en" },
+    { "name": "University of South Bohemia, Faculty of Fisheries and Protection of Waters", "lines": ["Zátiší 728/II", "389 25 Vodňany, Czechia"], "url": "https://www.frov.jcu.cz/en" }
+  ],
+  "scholarMetrics": { "date": "July 2026", "publications": "90+", "citations": ">1,500", "hIndex": "20", "i10": "40" },
+  "citationsSource": "OpenAlex, December 2026",
+  "recent": [
+    { "date": "November 2026", "text": "Scellentia Prize for young researchers, life and health sciences, awarded by Proyecto Extremadura in Cáceres.", "url": "https://www.eldiario.es/extremadura/sociedad/talento-cientifico-extremeno-pide-paso-cinco-jovenes-investigadores-galardonados-premios-scellentia-2026_1_13650624.html" },
+    { "date": "November 2026", "text": "New paper in Ecological Informatics on how 39 invasive species are spreading across the Iberian Peninsula.", "url": "https://doi.org/10.1016/j.ecoinf.2026.104076" },
+    { "date": "July 2026", "text": "First global review of Ponto-Caspian aquatic invaders, covering 146 species, in Freshwater Biology.", "url": "https://doi.org/10.1111/fwb.70281" },
+    { "date": "June 2026", "text": "Speaker at the XXIII Congress of the Iberian Association of Limnology in Bilbao.", "url": "https://www.uik.eus/en/activity/xxiii-congress-iberian-association-limnology" }
+  ]
+}

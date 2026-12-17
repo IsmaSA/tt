@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import CvList from '../components/CvList.astro';
+import cv from '../data/cv.json';
+import site from '../data/site.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const years = [...new Set(cv.talks.map((t) => t.year))];
+---
+<Base page="cv" title="Curriculum vitae, Ismael Soto" description="Positions, education, awards, talks and training of Ismael Soto, postdoctoral researcher in invasion ecology.">
+  <header class="wrap page-head">
+    <h1>Curriculum vitae</h1>
+    <p class="lead">Invasion ecologist with a PhD from the University of South Bohemia, now working between Seville and Vodňany.</p>
+    <p class="head-actions"><button type="button" class="button" data-print>Print or save as PDF</button> <a href={`https://orcid.org/${site.orcid}`}>ORCID {site.orcid}</a></p>
+  </header>
+  <section class="wrap split"><h2>Positions</h2><CvList items={cv.positions} /></section>
+  <section class="wrap split"><h2>Education</h2><CvList items={cv.education} /></section>
+  <section class="wrap split"><h2>Awards</h2><CvList items={cv.awards} /></section>
+  <section class="wrap split" id="talks"><h2>Talks and posters</h2>
+    <div>{years.map((y) => (
+      <div class="cv-row"><h3>{y}</h3><ul class="talks">{cv.talks.filter((t) => t.year === y).map((t) => (
+        <li>{t.url ? <a href={t.url}>{t.title}</a> : <span class="cv-what">{t.title}</span>}
+          <p>{[t.event, t.place].filter(Boolean).join(', ')}{t.type === 'Poster' ? ' (poster)' : ''}</p>
+          {t.authors && <p set:html={t.authors.replace('Soto I', '<b>Soto I</b>')} />}</li>))}</ul></div>))}</div>
+  </section>
+  <section class="wrap split"><h2>Training</h2><CvList items={cv.training} /></section>
+  <section class="wrap split"><h2>Memberships</h2><ul class="plain">{cv.memberships.map((m) => <li><a href={m.url}>{m.name}</a></li>)}</ul></section>
+  <section class="wrap split"><h2>Publications</h2><p>The full list is on the <a href={`${base}publications/`}>publications page</a>.</p></section>
+</Base>
+<script>document.querySelector('[data-print]')!.addEventListener('click', () => window.print());</script>

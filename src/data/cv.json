@@ -1,0 +1,48 @@
+{
+  "positions": [
+    { "when": "May 2025 – present", "what": "Severo Ochoa Postdoctoral Researcher", "where": "Doñana Biological Station (EBD-CSIC), Seville, Spain", "note": "Working with Montserrat Vilà and Miguel Clavero. Severo Ochoa Excellence grant CEX2024-001498-S." },
+    { "when": "March 2025 – present", "what": "Postdoctoral Researcher", "where": "University of South Bohemia, Vodňany, Czechia" }
+  ],
+  "education": [
+    { "when": "2025", "what": "PhD in Ecology", "where": "University of South Bohemia, Vodňany, Czechia", "note": "Thesis: Long term trends and impacts in past and future biological invasions. Supervised by Phillip J. Haubrock and Antonín Kouba.", "url": "https://doi.org/10.5281/zenodo.18983555", "linkText": "Read the thesis" },
+    { "when": "2021", "what": "MSc in Ecology", "where": "Universidad Autónoma de Madrid, Spain" },
+    { "when": "2019", "what": "BSc in Environmental Sciences", "where": "Universidad Autónoma de Madrid, Spain" },
+    { "when": "2018", "what": "Erasmus+ year, Environmental Science", "where": "Universidade do Porto, Portugal" }
+  ],
+  "awards": [
+    { "when": "2026", "what": "Scellentia Prize for young researchers, life and health sciences", "where": "Proyecto Extremadura", "url": "https://www.eldiario.es/extremadura/sociedad/talento-cientifico-extremeno-pide-paso-cinco-jovenes-investigadores-galardonados-premios-scellentia-2026_1_13650624.html", "linkText": "Press coverage" },
+    { "when": "2025", "what": "Zdeněk Veselovský Award, natural sciences", "where": "Rector of the University of South Bohemia, for the doctoral dissertation", "url": "https://www.frov.jcu.cz/en/faculty/news/vyznamne-osobnosti-nasi-fakulty-oceneny-rektorem-ju-2", "linkText": "Announcement" },
+    { "when": "2025", "what": "Scholarship to attend the EEI 2025 congress", "where": "National congress on invasive alien species (Especies Exóticas Invasoras)" },
+    { "when": "2024", "what": "Best Student Publication", "where": "For “Sigmoidal curves reflect impacts and dynamics of aquatic invasive species”", "url": "https://doi.org/10.1016/j.scitotenv.2023.161818", "linkText": "Read the paper" },
+    { "when": "2024", "what": "Best PhD Presentation", "where": "" },
+    { "when": "2022", "what": "Best PhD Presentation", "where": "" },
+    { "when": "", "what": "Vojtěch Jarošík Award for an excellent student publication in ecology", "where": "Charles University and the Czech Society for Ecology" },
+    { "when": "", "what": "Award for the best doctoral thesis in limnology", "where": "Iberian Association of Limnology (AIL)" }
+  ],
+  "talks": [
+    { "year": 2026, "title": "Global synthesis of the ecological impacts of invasive non-native vertebrates", "event": "Conference abstract, ARPHA Conference Abstracts 9", "place": "", "type": "Abstract", "authors": "Soto I, Biancolini D, Tedeschi L, Caetano GHO, Everts T, Dolan E, Espinoza De Janon F, García-Rodríguez A, Cuthbert RN, García-Berthou E, Courchamp F", "url": "https://doi.org/10.3897/aca.9.e202113" },
+    { "year": 2026, "title": "Speaker, XXIII Congress of the Iberian Association of Limnology", "event": "AIL 2026, 22–26 June", "place": "Bilbao, Spain", "type": "Speaker", "authors": "", "url": "https://www.uik.eus/en/activity/xxiii-congress-iberian-association-limnology" },
+    { "year": 2025, "title": "Using species ranges and macroeconomic data to fill the gap in costs of biological invasions", "event": "EEI 2025, VII National Congress on Invasive Alien Species", "place": "Murcia, Spain", "type": "Oral", "authors": "Soto I", "url": "https://www.frov.jcu.cz/en/international-relations/reports-from-business-trips/business-trip-report-spain-soto" },
+    { "year": 2024, "title": "Potential distribution, observed impacts, and invasion risk of two non-native snapping turtles", "event": "NEOBIOTA 2024, 3–6 September", "place": "Lisbon, Portugal", "type": "Oral", "authors": "Nerozzi I, Soto I, Vimercati G, Capinha C, Tarkan AS, Kraus F … Balzani P" },
+    { "year": 2024, "title": "Burgeoning non-native species production hinders sustainable aquaculture", "event": "NEOBIOTA 2024, 3–6 September", "place": "Lisbon, Portugal", "type": "Oral", "authors": "Oficialdegui FJ, Soto I, Balzani P, Cuthbert RN, Haubrock PJ … Kouba A" },
+    { "year": 2024, "title": "Taming the terminological tempest in invasion science", "event": "IV International Young Researchers Conference on Invasive Species, 15–16 July", "place": "Online", "type": "Talk", "authors": "Soto I, Bradshaw C, Haubrock PJ" },
+    { "year": 2024, "title": "The faunal Ponto-Caspianization of central and western European waterways", "event": "23rd ICAIS, 12–16 May", "place": "Halifax, Canada", "type": "Oral", "authors": "Soto I, Cuthbert RN, Haubrock PJ, Briski E" },
+    { "year": 2024, "title": "Economic impact disharmony in global biological invasions", "event": "23rd ICAIS, 12–16 May", "place": "Halifax, Canada", "type": "Oral", "authors": "Cuthbert RN, Dick JTA, Haubrock PJ, Pincheira-Donoso D, Soto I, Briski E" },
+    { "year": 2024, "title": "The DOSI assessment scheme", "event": "23rd ICAIS, 12–16 May", "place": "Halifax, Canada", "type": "Oral", "authors": "Haubrock PJ, Soto I, Bradshaw C" },
+    { "year": 2023, "title": "Effects of chemical cues and prior experience on predator avoidance in crayfish", "event": "IAA 2023", "place": "Pavia, Italy", "type": "Oral", "authors": "Kaur D, Iqbal A, Soto I, Kubec J, Buřič M" },
+    { "year": 2023, "title": "Effect of psychoactive substances on cardiac and locomotory activity of juvenile marbled crayfish", "event": "IAA 2023", "place": "Pavia, Italy", "type": "Poster", "authors": "Iqbal A, Ložek F, Soto I, Kaur D, Grabicová K, Kuklina I, Randák T, Malinovska V, Buřič M, Kozák P" },
+    { "year": 2022, "title": "Long-term trends of non-native crayfish in Europe: a meta-analysis", "event": "ICAIS 2022", "place": "Oostende, Belgium", "type": "Oral", "authors": "Soto I" },
+    { "year": 2022, "title": "Effects of alien crustaceans on compositional and functional β-diversity", "event": "IAA 2022", "place": "Hluboká nad Vltavou, Czechia", "type": "Oral", "authors": "Soto I" },
+    { "year": 2022, "title": "Methamphetamine, sertraline, and mixtures influence marbled crayfish biological parameters", "event": "IAA 2022", "place": "Hluboká nad Vltavou, Czechia", "type": "Poster", "authors": "Iqbal A, Ložek F, Soto I, Kuklina I, Kaur D, Malinovska V, Grabicová K, Randák T, Buřič M, Kozák P" },
+    { "year": 2022, "title": "Economic costs of invasive species facilitated by canals and Ponto-Caspianization of European freshwater fauna", "event": "NEOBIOTA 2022, 12–16 September", "place": "Tartu, Estonia", "type": "Poster", "authors": "Balzani P, Soto I, Cuthbert RN, Kouba A, Briski E, Haubrock PJ" }
+  ],
+  "training": [
+    { "when": "2023", "what": "Species Distributions Modelling course, 7th edition", "where": "Miguel B. Araújo and Babak Naimi" },
+    { "when": "2018", "what": "PH525.1x: Statistics and R", "where": "HarvardX (edX)" },
+    { "when": "2018", "what": "Global Warming I: The Science and Modeling of Climate Change", "where": "Coursera" }
+  ],
+  "memberships": [
+    { "name": "InvaCost", "url": "https://invacost.fr/en/accueil/" },
+    { "name": "Iberian Association of Limnology (AIL)", "url": "https://www.limnetica.net/es/limnologia-iberoamericana" }
+  ]
+}
